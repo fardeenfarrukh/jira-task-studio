@@ -38,6 +38,10 @@ The application is organized into the following core modules:
 - `tickets.py` – Ticket processing, normalization, and validation.
 - `jira_csv.py` – JIRA-oriented CSV generation and export.
 
+### Decision scope
+
+This ADR documents the architecture decisions made for the current proof of concept only. Acceptance of this ADR does not constitute approval for production deployment or a commitment to implement the application as part of the Spring initiative. Any future implementation will require further evaluation of technical requirements, security, infrastructure, integration dependencies, and business priorities.
+
 ## 3. Proposed Workflow
 
 The application follows a straightforward project-to-ticket workflow:
@@ -80,12 +84,26 @@ JSON was considered as an additional export format. However, CSV was selected as
 
 - Ticket quality and requirement coverage depend on the accuracy of the AI-generated analysis.
 - Generated tickets require human review before being used in an actual development project.
+- AI-generated outputs are recommendations rather than authoritative project decisions. Users remain responsible for reviewing generated requirements, assumptions, ticket descriptions, and acceptance criteria before using them.
 - CSV import compatibility depends on the destination JIRA configuration, available permissions, and field mappings.
 - Preservation of Epic and parent-child relationships must be validated against the target JIRA import workflow.
 - The current proof of concept does not create tickets directly through the JIRA REST API.
 - The application has not yet undergone production security, deployment, or enterprise integration reviews.
 
-## 6. Future Considerations
+## 6. implementation Status
+
+The current proof of concept demonstrates the complete workflow from project scope analysis through ticket generation, review, validation, and CSV export.
+
+Initial testing has been conducted using two different project scopes: a Veterinary Clinic Management System and a Library Management System.
+
+The application generated:
+
+- **27 tickets** for the Veterinary Clinic Management System.
+- **21 tickets** for the Library Management System.
+
+These tests demonstrate the functionality of the proof of concept across different project scopes. Further testing and refinement are required before considering wider adoption.
+
+## 7. Future Considerations
 
 Following successful validation of the proof of concept, potential improvements include:
 
@@ -98,7 +116,7 @@ Following successful validation of the proof of concept, potential improvements 
 
 These improvements will be considered based on feedback and the results of further testing.
 
-## 7. Final Decision
+## 8. Final Decision
 
 Python, Streamlit, and the Google Gemini API were selected as the foundation for JIRA Task Studio's initial proof of concept.
 
